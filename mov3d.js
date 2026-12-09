@@ -55,7 +55,7 @@
         }
 
         function init() {
-            // 1. Каталог TMDB по ключевому слову "3d" (без анимации)
+            // 1. Discover по ключевому слову "3d", без анимации
             addMenuItem(Lampa.Lang.translate('plugin_3d_movies_title'), function () {
                 Lampa.Activity.push({
                     url: 'discover/movie',
@@ -71,10 +71,10 @@
                 });
             });
 
-            // 2. Список Real 3D films
+            // 2. Real 3D — через keyword endpoint (стабильнее, чем list/)
             addMenuItem(Lampa.Lang.translate('plugin_3d_real_title'), function () {
                 Lampa.Activity.push({
-                    url: 'list/4934',
+                    url: 'keyword/314698/movies',
                     title: Lampa.Lang.translate('plugin_3d_real_title'),
                     component: 'category_full',
                     source: 'tmdb',
@@ -82,9 +82,8 @@
                 });
             });
 
-            // 3. Поиск торрентов 3D (JacRed / Jackett)
+            // 3. Поиск торрентов 3D
             addMenuItem(Lampa.Lang.translate('plugin_3d_torrents_title'), function () {
-                // Популярные метки стерео-раздач
                 Lampa.Select.show({
                     title: Lampa.Lang.translate('plugin_3d_torrents_title'),
                     items: [
