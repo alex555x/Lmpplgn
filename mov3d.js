@@ -14,7 +14,6 @@
         });
 
         function init() {
-            // Пункт в боковом меню
             var menuItem = $(`
                 <li class="menu__item selector">
                     <div class="menu__ico">
@@ -28,15 +27,20 @@
 
             menuItem.on('hover:enter', function () {
                 Lampa.Activity.push({
-                    url: 'discover/movie?with_keywords=314698&sort_by=popularity.desc&include_adult=false',
+                    url: 'discover/movie',
                     title: Lampa.Lang.translate('plugin_3d_movies_title'),
                     component: 'category_full',
                     source: 'tmdb',
-                    page: 1
+                    page: 1,
+                    // 314698 = 3d, 278823 = 3d animation
+                    // | значит ИЛИ (OR)
+                    filter: {
+                        'with_keywords': '314698|278823',
+                        'sort_by': 'popularity.desc'
+                    }
                 });
             });
 
-            // Добавляем в основное меню
             $('.menu .menu__list').eq(0).append(menuItem);
         }
 
